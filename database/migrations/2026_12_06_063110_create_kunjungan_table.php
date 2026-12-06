@@ -16,8 +16,8 @@ return new class extends Migration
             $table->foreignId('tamu_id')->constrained('tamu')->restrictedOnDelete();
             $table->foreignId('jenis_keperluan_id')->constrained('jenis_keperluan')->restrictedOnDelete();
             $table->foreignId('bidang_id')->constrained('bidang')->restrictedOnDelete();
-            $table->foreignId('pegawai_id')->constrained('pegawai')->nullOnDelete();
-            $table->foreignId('dicatat_oleh')->constrained('users')->nullOnDelete();
+            $table->foreignId('pegawai_id')->nullable()->constrained('pegawai')->nullOnDelete();
+            $table->foreignId('dicatat_oleh')->nullable()->constrained('users')->nullOnDelete();
             $table->dateTime('tanggal');
             $table->string('kode_qr')->unique();
             $table->time('jam_datang')->nullable();

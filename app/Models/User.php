@@ -22,6 +22,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'peran',
     ];
 
     /**
@@ -46,4 +47,10 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function kunjunganDicatat()
+{
+    return $this->hasMany(Kunjungan::class, 'dicatat_oleh');
+}
+
 }
